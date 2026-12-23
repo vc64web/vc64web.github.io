@@ -657,7 +657,7 @@ async function install_roms_from_zip(zip_name, zip_bytes)
 
         if(found_roms.size == 0)
         {
-            alert('Das ZIP-Archiv enthält keine erkennbaren System-ROMs.');
+            alert('The ZIP file contains no recognizable system ROMs.');
             return;
         }
 
@@ -697,7 +697,7 @@ async function install_roms_from_zip(zip_name, zip_bytes)
             }
         }
         console.error('Could not install system ROMs from ZIP archive', error);
-        alert(`Das ZIP-Archiv konnte nicht geladen werden: ${error.message || error}`);
+        alert(`Could not load the ZIP file: ${error.message || error}`);
     }
 }
 
@@ -2333,6 +2333,11 @@ function InitWrappers() {
 
             let with_reset=false;
             //check if any roms should be preloaded first... 
+            //the zip goes first, so that single roms can override its content
+            if(event.data.roms_zip !== undefined)
+            {
+                await install_roms_from_zip("roms.zip", event.data.roms_zip);
+            }
             if(event.data.floppy_rom !== undefined)
             {
                 let byteArray = event.data.floppy_rom;
@@ -4461,7 +4466,7 @@ $('#choose_vic_rev a').click(function ()
             }
         } catch(error) {
             console.error('Could not read system ROM ZIP archive', error);
-            alert(`Das ZIP-Archiv konnte nicht gelesen werden: ${error.message || error}`);
+            alert(`Could not read the ZIP file: ${error.message || error}`);
         }
     });
     for(const button_id of ['button_load_rom_zip', 'button_settings_load_rom_zip'])
@@ -5776,7 +5781,7 @@ function scaleVMCanvas() {
         }
         else
         {
-            //alles was größer als 1.6
+            //everything greater than 1.6
             if(use_wide_screen)
             {
                 $("#canvas").css("width", "100%"); 
@@ -5790,7 +5795,7 @@ function scaleVMCanvas() {
 
         $("#canvas").css("top", topPos + 'px');   
 
-        //durchsichtiges div über alles legen zum scrollen
+        //put a transparent div on top of everything for scrolling
 
 
     };
